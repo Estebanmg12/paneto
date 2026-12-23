@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/menu/:slug", "destination": "/" },
+    { "source": "/m/:token", "destination": "/" },
+    { "source": "/delivery/:slug", "destination": "/" },
+    { "source": "/seguimiento/:token", "destination": "/" },
+    { "source": "/login", "destination": "/" },
+    { "source": "/admin", "destination": "/" },
+    { "source": "/cocina", "destination": "/" },
+    { "source": "/salon", "destination": "/" },
+    { "source": "/reparto", "destination": "/" }
+  ]
+}
