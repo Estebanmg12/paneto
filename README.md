@@ -9,20 +9,23 @@ La interfaz usa Vite y `@supabase/supabase-js`. Para iniciarla en local:
 1. Instala Node.js 20 o posterior.
 2. Ejecuta `npm install` y luego `npm run dev`.
 3. Abre la dirección local que muestra Vite. Copia `.env.example` como `.env.local` y completa la URL y la clave Publishable del proyecto.
-4. Para recorrer interfaces con datos explícitamente inventados, abre `/preview/admin`, `/preview/cocina`, `/preview/salon` o `/preview/reparto`. Son vistas estáticas de solo lectura; no simulan cuentas, sesiones, permisos ni cambios de pedidos.
-5. `npm run build` genera la carpeta `dist` para publicar.
+4. Para recorrer la **demostración interactiva completa** con datos de ejemplo en el navegador (ideal para mostrar al dueño de Paneto antes de cargar la base real), abrí `/preview/cliente`, `/preview/delivery`, `/preview/cocina`, `/preview/salon`, `/preview/reparto` o `/preview/admin`. Los pedidos hechos en `/preview/cliente` descuentan stock real dentro de la demo (`sessionStorage`) y aparecen al instante en Cocina; nunca modifican Supabase ni simulan autenticación real.
+5. Para cargar la **carta completa de Paneto (18 platos con ingredientes, tiempos, 25 insumos de stock, recetas y 8 mesas)** en tu instancia real de Supabase, ejecutá `supabase/migrations/202612280001_stock_and_prep_improvements.sql` y luego `supabase/seed_paneto.sql` en el SQL Editor de Supabase.
+6. `npm run build` genera la carpeta `dist` para publicar.
 
 La conexión de Auth está separada en `src/auth/staff-auth.js`; el cliente configurado con variables de entorno está en `src/lib/supabase.js`. Los datos de las vistas de muestra viven en `src/preview-data.js` y nunca se usan para autenticar ni para acceder a datos del restaurante.
 
 Rutas principales:
 
-- Públicas: `/`, `/menu/:slug`, `/m/:token`, `/delivery/:slug`, `/seguimiento/:token`.
+- Públicas: `/`, `/menu/:slug`, `/menu/:slug?table=<token>`, `/m/:token`, `/delivery/:slug`, `/seguimiento/:token`.
 - Personal (requieren Supabase Auth y asignación en `staff`): `/login`, `/admin`, `/cocina`, `/salon`, `/reparto`.
-- Demostraciones locales sin autenticación: `/preview/admin`, `/preview/cocina`, `/preview/salon`, `/preview/reparto`.
+- Demostraciones locales interactivas sin autenticación: `/preview/cliente`, `/preview/delivery`, `/preview/admin`, `/preview/cocina`, `/preview/salon`, `/preview/reparto`.
 
 Las rutas de personal verifican Supabase Auth y la fila de `staff` cuando las variables están configuradas. Los cambios de pedidos se envían a las RPC existentes; precios y stock se determinan en la base. Las comprobaciones del frontend sirven para orientar la interfaz: la autorización definitiva depende de RLS y RPC en el backend, y debe probarse contra una instancia antes de tratarla como terminada. Vercel y Netlify tienen reglas de fallback para rutas directas.
 
-El menú permite pedidos de mesa y delivery en efectivo. El pago online queda pendiente de desplegar y configurar las Edge Functions del proveedor descritas más abajo. Las imágenes se referencian por URL; para subirlas desde el panel todavía falta configurar Supabase Storage.
+El menú permite pedidos de mesa y delivery en efectivo. En `/menu/:slug?table=<token>` se usa el token válido de la mesa (el mismo del QR); `place_order` resuelve ese token a `dining_tables.id` en el servidor. La respuesta de la RPC se usa para mostrar la confirmación sin intentar leer `orders`. El pago online queda pendiente de desplegar y configurar las Edge Functions del proveedor descritas más abajo. Las imágenes se referencian por URL; para subirlas desde el panel todavía falta configurar Supabase Storage.
+
+En este checkout de Paneto, si el slug público es `paneto`, las URLs locales son `http://localhost:5173/menu/paneto` (carta), `http://localhost:5173/delivery/paneto` (pedido delivery en efectivo) y `http://localhost:5173/login` (acceso real del equipo). Para mesa, agrega `?table=<token-del-QR>` a `/menu/paneto`, o abre directamente `/m/<token-del-QR>`. La ruta `/preview/*` solo presenta datos inventados.
 
 El contenido público se renderiza en el navegador e incluye metadatos y datos estructurados. Google puede indexar ese contenido renderizado; para que vistas previas de redes sociales reciban metadatos por restaurante sin ejecutar JavaScript, falta publicar una capa SSR o prerender en el hosting.
 
