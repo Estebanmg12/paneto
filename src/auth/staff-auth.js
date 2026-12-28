@@ -7,6 +7,10 @@ function requireSupabase() {
 
 export async function getSignedInStaff() {
   const client = requireSupabase();
+  const { data: { session }, error: sessionError } = await client.auth.getSession();
+  if (sessionError) throw sessionError;
+  if (!session?.user) return { user: null, memberships: [], profile: null };
+
   const { data: { user }, error: authError } = await client.auth.getUser();
   if (authError) throw authError;
   if (!user) return { user: null, memberships: [], profile: null };
