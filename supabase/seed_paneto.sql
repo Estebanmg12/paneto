@@ -4,6 +4,8 @@
 --  Ejecutar una vez en Supabase > SQL Editor sobre el proyecto de Paneto.
 --  Es seguro re-ejecutarlo: conserva el stock existente, omite productos ya
 --  cargados y actualiza las recetas sin borrar productos ni historial.
+--  Después ejecutar supabase/seed_panetto_catalog.sql para reemplazar los
+--  productos de muestra por la carta pública de Panetto Pizzeria.
 -- =====================================================================
 
 do $$

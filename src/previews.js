@@ -77,7 +77,7 @@ function demoTopBar(currentPath) {
   return `<div class="preview-banner" role="note">
     <div class="preview-banner-left">
       <span class="preview-pill">Demo interactiva</span>
-      <span>Datos de ejemplo en tu navegador. Los pedidos descuentan stock real dentro de esta demo.</span>
+      <span>Carta pública de Panetto. Los pedidos de prueba aparecen en Cocina; el inventario aún no está cargado.</span>
     </div>
     <nav class="preview-nav" aria-label="Recorrer módulos de la demostración">
       ${links.map(([href, label]) => `<a href="${href}" data-link class="${currentPath === href ? 'active' : ''}">${label}</a>`).join('')}
@@ -102,7 +102,7 @@ function renderClientPreview(state, mode = 'table') {
 
   const latestHtml = ui.latestOrder
     ? `<div class="notice success" role="status" style="margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-         <span><strong>Pedido #${h(ui.latestOrder.id)} enviado a cocina.</strong> El stock ya se descontó automáticamente según la receta.</span>
+         <span><strong>Pedido #${h(ui.latestOrder.id)} enviado a cocina.</strong> Se refleja en la comanda de prueba.</span>
          <a class="button small" href="/preview/cocina" data-link>Ver en Cocina</a>
        </div>`
     : '';
@@ -173,7 +173,7 @@ function renderClientPreview(state, mode = 'table') {
           </div>
           <div class="banner-stats">
             <span class="banner-stat">${items.length} opciones</span>
-            <span class="banner-stat">${fastCount} listas en ≤10 min</span>
+            <span class="banner-stat">${fastCount} estimadas en ≤10 min</span>
             ${lowCount ? `<span class="banner-stat">${lowCount} con poco stock</span>` : ''}
           </div>
         </div>
@@ -237,6 +237,7 @@ function renderStockView(state, canEdit = true) {
       <div class="metric warn"><span>Stock bajo</span><b>${summary.lowCount}</b></div>
       <div class="metric alert"><span>Agotados</span><b>${summary.outCount}</b></div>
     </div>
+    ${state.stock.length ? '' : '<div class="notice" style="margin:14px 0">La carta oficial no publica el inventario ni las recetas. Agregá los insumos y vinculá recetas antes de mostrar disponibilidad basada en stock.</div>'}
     ${renderLowStockBanner(state.stock)}
     <div class="stock-stack">
       ${canEdit
@@ -253,7 +254,7 @@ function renderStockView(state, canEdit = true) {
         : ''}
       <section class="panel-card">
         <div class="order-row" style="margin-bottom:12px">
-          <h2 style="margin:0">Existencias y alerta automática</h2>
+          <h2 style="margin:0">Insumos del restaurante</h2>
           <div class="stock-filter-bar" style="margin:0">
             <button type="button" class="filter-chip ${ui.stockFilter === 'all' ? 'active' : ''}" data-demo-stock-filter="all">Todos (${summary.total})</button>
             <button type="button" class="filter-chip ${ui.stockFilter === 'low' ? 'active' : ''}" data-demo-stock-filter="low">Bajos (${summary.lowCount})</button>
@@ -307,7 +308,7 @@ function renderKitchenOrders(state, role, path) {
         <div style="flex:1;min-width:200px">
           <div class="ticket-item-name">${h(oi.qty)} × ${h(oi.name)}${oi.flavors?.length ? ` <span class="muted">(${h(oi.flavors.join(', '))})</span>` : ''}</div>
           <div class="ticket-item-details">
-            <span class="meta-pill time" style="margin-right:4px">${iconClock()} Prep. ${h(dish?.prep_minutes || oi.eta_minutes || 10)} min</span>
+            <span class="meta-pill time" style="margin-right:4px">${iconClock()} ${dish?.prep_estimated ? 'Prep. aprox.' : 'Prep.'} ${h(dish?.prep_minutes || oi.eta_minutes || 10)} min</span>
             ${oi.delay_minutes ? `<span class="meta-pill queue" style="margin-right:4px">Demora +${h(oi.delay_minutes)} min</span>` : ''}
             ${assignee ? `<span class="meta-pill" style="margin-right:4px">${h(assignee)}</span>` : ''}
             ${dish?.ingredients ? `<div style="margin-top:4px"><strong>Ingredientes:</strong> ${h(dish.ingredients)}</div>` : ''}
@@ -357,21 +358,21 @@ function renderAdminMenu(state) {
     return `<tr>
       <td>
         <strong>${h(item.name)}</strong><br>
-        <span class="muted" style="font-size:12px">${h(item.category)} · ${h(item.prep_minutes)} min (tanda ${h(item.batch_size)})</span>
+        <span class="muted" style="font-size:12px">${h(item.category)} · ${h(item.prep_minutes)} min aprox.</span>
       </td>
       <td>${formatMoney(item.price, state.restaurant.currency)}</td>
-      <td><span class="status ${out ? 'cancelled' : low ? 'low' : 'ready'}">${out ? 'Sin stock' : portions === null ? 'Sin límite' : `${portions} porciones`}</span></td>
+      <td><span class="status ${!item.available ? 'cancelled' : 'ready'}">${item.available ? 'En carta' : 'Pausado'}</span></td>
       <td><button class="button secondary xs" type="button" data-demo-action="toggle-dish" data-id="${h(item.id)}">${item.available ? 'Pausar' : 'Activar'}</button></td>
     </tr>`;
   }).join('');
 
   return `<div class="content-grid wide-left">
     <section class="panel-card">
-      <h2>Carta vinculada al stock (${state.menu.length} platos)</h2>
-      <p style="font-size:13.5px">Las porciones disponibles se calculan en vivo según las recetas e ingredientes del stock.</p>
+      <h2>Carta y precios (${state.menu.length} productos)</h2>
+      <p style="font-size:13.5px">Precios tomados de la carta pública. Los tiempos son estimaciones; inventario y recetas se configuran por separado.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Plato y preparación</th><th>Precio</th><th>Porciones según stock</th><th>Acción</th></tr></thead>
+          <thead><tr><th>Producto y preparación estimada</th><th>Precio</th><th>Disponibilidad</th><th>Acción</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -663,7 +664,7 @@ export function handlePreviewClick(event, rerender) {
             <div class="field"><label>Teléfono</label><input name="phone" required value="11 5555-2345"></div>
             <div class="field"><label>Dirección</label><input name="address" required value="Av. Córdoba 1450"></div>
             <div class="field full"><label>¿Con cuánto pagás?</label><input name="cash" type="number" min="${total}" value="${total}" required></div>
-          ` : `<div class="notice field full">Al confirmar, el pedido entra en la vista de Cocina y el stock se descuenta automáticamente.</div>`}
+          ` : `<div class="notice field full">Al confirmar, el pedido aparece en Cocina. El inventario de esta carta todavía no está configurado.</div>`}
           <button class="button field full" type="submit">Confirmar pedido ahora</button>
         </form>
       </div>
@@ -672,8 +673,10 @@ export function handlePreviewClick(event, rerender) {
     dlg.showModal();
     dlg.addEventListener('close', () => dlg.remove(), { once: true });
   } else if (action === 'cancel-order') {
+    const order = state.orders.find(o => o.id === Number(act.dataset.id));
+    const hadTrackedStock = order?.items.some(item => item.stock_used?.length);
     cancelDemoOrder(state, act.dataset.id);
-    showToast('Pedido cancelado y stock restaurado');
+    showToast(hadTrackedStock ? 'Pedido cancelado y stock restaurado' : 'Pedido cancelado');
     rerender();
   } else if (action === 'order-status') {
     const order = state.orders.find(o => o.id === Number(act.dataset.id));

@@ -120,7 +120,7 @@ export function renderDishCard(item, { currency = 'ARS', canOrder = false, qty =
     <div class="dish-footer">
       <div class="dish-price-group">
         <span class="dish-price">${formatMoney(item.price, currency)}</span>
-        <button class="dish-detail-link" type="button" data-open-dish="${h(item.id)}">Ver ingredientes y tiempo</button>
+        <button class="dish-detail-link" type="button" data-open-dish="${h(item.id)}">Ver detalle</button>
       </div>
       ${controls}
     </div>
@@ -224,7 +224,7 @@ export function renderDishDetailDialog(item, { currency = 'ARS', canOrder = fals
         <h2>${h(item.name)}</h2>
         ${item.description ? `<p style="color:var(--muted);line-height:1.55;margin-bottom:0">${h(item.description)}</p>` : ''}
         <div class="modal-stats">
-          <div class="modal-stat"><span>Preparación</span><strong>${prep > 0 ? `${h(prep)} min` : 'Inmediata'}</strong></div>
+            <div class="modal-stat"><span>${item.prep_estimated ? 'Preparación estimada' : 'Preparación'}</span><strong>${prep > 0 ? `${h(prep)} min` : 'Sin dato'}</strong></div>
           <div class="modal-stat"><span>Espera actual</span><strong>${eta > 0 ? `~${h(eta)} min` : 'Ahora'}</strong></div>
           <div class="modal-stat"><span>Disponibilidad</span><strong style="color:${stock.kind === 'out' ? 'var(--coral)' : stock.kind === 'low' ? 'var(--amber)' : 'var(--green)'}">${h(stock.kind === 'unlimited' ? 'En carta' : stock.label)}</strong></div>
         </div>

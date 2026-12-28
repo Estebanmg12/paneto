@@ -9,11 +9,13 @@ La interfaz usa Vite y `@supabase/supabase-js`. Para iniciarla en local:
 1. Instala Node.js 20 o posterior.
 2. Ejecuta `npm install` y luego `npm run dev`.
 3. Abre la dirección local que muestra Vite. Copia `.env.example` como `.env.local` y completa la URL y la clave Publishable del proyecto.
-4. Para recorrer la **demostración interactiva completa** con datos de ejemplo en el navegador (ideal para mostrar al dueño de Paneto antes de cargar la base real), abrí `/preview/cliente`, `/preview/delivery`, `/preview/cocina`, `/preview/salon`, `/preview/reparto` o `/preview/admin`. Los pedidos hechos en `/preview/cliente` descuentan stock real dentro de la demo (`sessionStorage`) y aparecen al instante en Cocina; nunca modifican Supabase ni simulan autenticación real.
-5. Para cargar la **carta completa de Paneto (18 platos con ingredientes, tiempos, 25 insumos de stock, recetas y 8 mesas)** en tu instancia real de Supabase, ejecutá `supabase/migrations/202612280001_stock_and_prep_improvements.sql` y luego `supabase/seed_paneto.sql` en el SQL Editor de Supabase.
+4. Para recorrer la **demostración interactiva completa** con datos en el navegador, abrí `/preview/cliente`, `/preview/delivery`, `/preview/cocina`, `/preview/salon`, `/preview/reparto` o `/preview/admin`. Los 83 productos y precios de la carta pública aparecen en la demo; los pedidos de prueba se reflejan en Cocina y nunca modifican Supabase. El stock no se descuenta hasta que se carguen recetas reales.
+5. Para preparar tu instancia de Supabase, ejecutá `supabase/migrations/202612280001_stock_and_prep_improvements.sql`, luego `supabase/seed_paneto.sql` y por último `supabase/seed_panetto_catalog.sql` en el SQL Editor. El último script reemplaza los 18 productos ficticios por la carta pública de Panetto Pizzeria; conserva los platos de muestra como no disponibles y no inventa recetas ni insumos.
 6. `npm run build` genera la carpeta `dist` para publicar.
 
 La conexión de Auth está separada en `src/auth/staff-auth.js`; el cliente configurado con variables de entorno está en `src/lib/supabase.js`. Los datos de las vistas de muestra viven en `src/preview-data.js` y nunca se usan para autenticar ni para acceder a datos del restaurante.
+
+La carta de `/preview/cliente` está en `src/panetto-catalog.js` y refleja los productos y precios de la [carta oficial de Panetto Pizzeria](https://menu.fu.do/panettopizzeria/qr-menu), enlazada desde su [Taplink](https://taplink.cc/panettocomidas) e [Instagram](https://www.instagram.com/panetto_/). El catálogo incluye las fotos que el menú publica; los productos sin foto usan el marcador neutral de la interfaz. Los tiempos mostrados en la demo son estimaciones, porque el menú oficial no los publica.
 
 Rutas principales:
 

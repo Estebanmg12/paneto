@@ -15,6 +15,7 @@ import {
   renderMenuControls,
 } from './components/menu-ui.js';
 import { supabase, supabaseConfigError } from './lib/supabase.js';
+import { panettoProductImage } from './panetto-catalog.js';
 import {
   handlePreviewChange,
   handlePreviewClick,
@@ -132,7 +133,7 @@ function marketing() {
         <div>
           <span class="eyebrow">Pedidos, cocina y stock en tiempo real</span>
           <h1>El ritmo de Paneto, en una sola pantalla.</h1>
-          <p class="hero-copy">Tus clientes escanean el QR, ven fotos, ingredientes, tiempo estimado y stock disponible. Cocina recibe cada comanda lista para preparar y el stock se descuenta solo.</p>
+          <p class="hero-copy">Tus clientes escanean el QR y recorren la carta oficial de Panetto con fotos y precios. Cocina recibe cada comanda en una sola pantalla, lista para preparar.</p>
           <div class="hero-actions">
             <a class="button" href="/preview/cliente" data-link>Probar carta interactiva</a>
             <a class="button secondary" href="/preview/cocina" data-link>Explorar cocina y stock</a>
@@ -140,24 +141,24 @@ function marketing() {
           </div>
         </div>
         <div class="hero-art" aria-label="Vista ilustrativa del restaurante Paneto y su cocina">
-          <img class="hero-art-img" src="/images/hero-bakery.jpg" alt="Panes de masa madre, focaccia de romero y café de especialidad en Paneto">
+          <img class="hero-art-img" src="${panettoProductImage(247)}" alt="Pizza Amalfi de Panetto Pizzeria">
           <div class="order-board">
             <div class="board-head">Comanda en vivo · Cocina <span>Stock sincronizado</span></div>
-            <div class="ticket"><div class="ticket-no">M08</div><div><b>Hamburguesa Paneto</b><small>2 un · pan brioche, cheddar · -0,36 kg carne</small></div><span class="ticket-eta">14 min</span></div>
-            <div class="ticket"><div class="ticket-no">#42</div><div><b>Focaccia de jamón crudo</b><small>Delivery · quedan 4 burratas en stock</small></div><span class="ticket-eta">9 min</span></div>
-            <div class="ticket"><div class="ticket-no">M03</div><div><b>Empanadas al horno (x3)</b><small>Mesa 3 · listas para entregar</small></div><span class="ticket-eta ready">Listo</span></div>
+            <div class="ticket"><div class="ticket-no">M08</div><div><b>Pizza Napoletana</b><small>2 un · mozzarella, stracciatella y pesto</small></div><span class="ticket-eta">15 min</span></div>
+            <div class="ticket"><div class="ticket-no">#42</div><div><b>Pancho Napolitano</b><small>Delivery · masa de pizza y rúcula</small></div><span class="ticket-eta">12 min</span></div>
+            <div class="ticket"><div class="ticket-no">M03</div><div><b>Empanada de Jamón y Queso</b><small>Mesa 3 · 2 unidades</small></div><span class="ticket-eta ready">Listo</span></div>
           </div>
         </div>
       </section>
 
       <section class="section" id="carta">
         <span class="eyebrow">Experiencia del cliente</span>
-        <h2>Una carta que vende sola y evita pedidos sin stock.</h2>
+        <h2>Una carta con fotos y precios publicados por Panetto.</h2>
         <div class="showcase-strip">
-          <article class="showcase-card"><img src="/images/sourdough-loaf.jpg" alt="Pan de campo de masa madre" loading="lazy"><div><strong>Pan de campo de masa madre</strong><span>6 min · ingredientes y alérgenos</span></div></article>
-          <article class="showcase-card"><img src="/images/artisan-burger.jpg" alt="Hamburguesa Paneto" loading="lazy"><div><strong>Hamburguesa Paneto</strong><span>14 min · control automático de stock</span></div></article>
-          <article class="showcase-card"><img src="/images/wood-pizza.jpg" alt="Pizza de masa madre Margherita" loading="lazy"><div><strong>Pizza Margherita</strong><span>15 min · cola de cocina en vivo</span></div></article>
-          <article class="showcase-card"><img src="/images/coffee-pastry.jpg" alt="Flat white y croissant" loading="lazy"><div><strong>Flat white + croissant</strong><span>5 min · aviso de últimas unidades</span></div></article>
+          <article class="showcase-card"><img src="${panettoProductImage(247)}" alt="Pizza Amalfi del mes" loading="lazy"><div><strong>Amalfi · pizza del mes</strong><span>$26.000 · pizza grande</span></div></article>
+          <article class="showcase-card"><img src="${panettoProductImage(91)}" alt="Pizza Napoletana" loading="lazy"><div><strong>Pizza Napoletana</strong><span>$28.000 · pizza grande</span></div></article>
+          <article class="showcase-card"><img src="${panettoProductImage(131)}" alt="Pancho Napolitano individual" loading="lazy"><div><strong>Pancho Napolitano</strong><span>$18.000 · individual</span></div></article>
+          <article class="showcase-card"><img src="${panettoProductImage(10)}" alt="Pizza Margarita" loading="lazy"><div><strong>Margarita</strong><span>$20.000 · pizza grande</span></div></article>
         </div>
       </section>
 
@@ -491,7 +492,7 @@ async function menuAdmin() {
         <div class="field"><label>Alérgenos</label><input name="allergens" placeholder="Gluten, Lácteos"></div>
         <div class="field full"><label>Ingredientes</label><input name="ingredients" placeholder="Pan brioche, carne vacuna, queso cheddar…"></div>
         <div class="field full"><label>Descripción</label><textarea name="description" maxlength="600"></textarea></div>
-        <div class="field full"><label>URL de imagen</label><input name="image_url" type="url" placeholder="https://… o /images/artisan-burger.jpg"></div>
+        <div class="field full"><label>URL de imagen</label><input name="image_url" type="url" placeholder="https://… o ruta de imagen local"></div>
         <button class="button field full" type="submit">Agregar al menú</button>
       </form>
     </section>
@@ -733,7 +734,7 @@ function renderLoadedPublicMenu(slugValue, mode, token, tableOrders = [], target
   const onlyTestItem = items.length === 1 && /prueba/i.test(items[0].name || '');
 
   const menuSections = items.length === 0
-    ? '<div class="empty" role="status">El menú todavía no tiene productos publicados. Ejecutá <code>supabase/seed_paneto.sql</code> o cargá platos desde el panel de Administración.</div>'
+    ? '<div class="empty" role="status">El menú todavía no tiene productos publicados. Ejecutá <code>supabase/seed_paneto.sql</code> y luego <code>supabase/seed_panetto_catalog.sql</code>, o cargá platos desde el panel de Administración.</div>'
     : visibleCats.length
       ? visibleCats.map(category => `
           <section class="menu-section">
@@ -781,7 +782,7 @@ function renderLoadedPublicMenu(slugValue, mode, token, tableOrders = [], target
           </div>` : ''}
         </div>
       </section>
-      ${onlyTestItem ? `<div class="notice warn" style="margin:0 0 14px">La base conectada todavía tiene solo el producto de prueba. Podés cargar la carta completa de 18 platos con stock y recetas ejecutando <code>supabase/seed_paneto.sql</code>, o ver la <a href="/preview/cliente" data-link style="font-weight:700">carta completa en modo demo</a>.</div>` : ''}
+      ${onlyTestItem ? `<div class="notice warn" style="margin:0 0 14px">La base conectada todavía tiene solo el producto de prueba. Ejecutá <code>supabase/seed_paneto.sql</code> y <code>supabase/seed_panetto_catalog.sql</code> para cargar la carta oficial de 83 productos, o abrí la <a href="/preview/cliente" data-link style="font-weight:700">carta en modo demo</a>.</div>` : ''}
       ${mode === 'menu' ? '<div class="notice" style="margin:0 0 14px">Para pedir en mesa, abrí el QR de tu mesa o agregá su token como <code>?table=TOKEN</code> a esta URL.</div>' : ''}
       ${mode === 'delivery' && data.delivery ? `<div class="notice delivery-note">Envío ${cash(data.delivery.fee, restaurant.currency)} · mínimo ${cash(data.delivery.min, restaurant.currency)} · tiempo de viaje aprox. ${e(data.delivery.extra_minutes)} min</div>` : ''}
       ${mode === 'table' && state.latestOrder ? `<div class="notice success" role="status" style="margin:0 0 15px"><strong>Pedido #${e(state.latestOrder.id)} recibido.</strong> Ya se envió a cocina. El pago es en efectivo cuando pidas la cuenta.</div>` : ''}
