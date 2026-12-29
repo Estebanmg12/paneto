@@ -117,7 +117,7 @@ function markBusy(button, busy, label) {
 }
 
 function marketing() {
-  seo('Paneto · Gestión de pedidos, cocina y stock', 'Pedidos por QR y delivery, carta con ingredientes y tiempos reales, cocina, salón, reparto y control de stock automático.');
+  seo('Paneto · Sistema de gestión para restaurantes', 'Explora una demo de carta, pedidos, cocina y administración para restaurantes.');
   app.innerHTML = `
     <header class="shell site-nav">
       <a class="brand" href="/" data-link><span class="brand-mark">p</span>paneto</a>
@@ -131,35 +131,36 @@ function marketing() {
     <main class="shell">
       <section class="hero">
         <div>
-          <span class="eyebrow">Pedidos, cocina y stock en tiempo real</span>
-          <h1>El ritmo de Paneto, en una sola pantalla.</h1>
-          <p class="hero-copy">Tus clientes escanean el QR y recorren la carta oficial de Panetto con fotos y precios. Cocina recibe cada comanda en una sola pantalla, lista para preparar.</p>
+          <span class="eyebrow">Demo interactiva para restaurantes</span>
+          <h1>Explorá cómo fluye un pedido.</h1>
+          <p class="hero-copy">Probá una carta basada en información pública de Panetto y seguí pedidos ficticios por los paneles de cocina y administración. La demo no está conectada a Fudo ni a la operación real de Panetto.</p>
           <div class="hero-actions">
-            <a class="button" href="/preview/cliente" data-link>Probar carta interactiva</a>
-            <a class="button secondary" href="/preview/cocina" data-link>Explorar cocina y stock</a>
-            <a class="button ghost" href="/menu/paneto" data-link>Carta conectada</a>
+            <a class="button" href="/preview/cliente" data-link>Probar demo de carta</a>
+            <a class="button secondary" href="/preview/cocina" data-link>Ver demo de cocina</a>
+            <a class="button ghost" href="/preview/admin" data-link>Abrir administración demo</a>
           </div>
         </div>
-        <div class="hero-art" aria-label="Vista ilustrativa del restaurante Paneto y su cocina">
+        <div class="hero-art" aria-label="Vista de demostración de pedidos y cocina">
           <img class="hero-art-img" src="${panettoProductImage(247)}" alt="Pizza Amalfi de Panetto Pizzeria">
           <div class="order-board">
-            <div class="board-head">Comanda en vivo · Cocina <span>Stock sincronizado</span></div>
-            <div class="ticket"><div class="ticket-no">M08</div><div><b>Pizza Napoletana</b><small>2 un · mozzarella, stracciatella y pesto</small></div><span class="ticket-eta">15 min</span></div>
-            <div class="ticket"><div class="ticket-no">#42</div><div><b>Pancho Napolitano</b><small>Delivery · masa de pizza y rúcula</small></div><span class="ticket-eta">12 min</span></div>
-            <div class="ticket"><div class="ticket-no">M03</div><div><b>Empanada de Jamón y Queso</b><small>Mesa 3 · 2 unidades</small></div><span class="ticket-eta ready">Listo</span></div>
+            <div class="board-head">Comanda de ejemplo · Cocina <span>Pedido demo</span></div>
+            <div class="ticket"><div class="ticket-no">M08</div><div><b>Pizza Napoletana</b><small>Mesa · 2 unidades · ejemplo</small></div><span class="ticket-eta">15 min</span></div>
+            <div class="ticket"><div class="ticket-no">#42</div><div><b>Pancho Napolitano</b><small>Delivery · pedido de ejemplo</small></div><span class="ticket-eta">12 min</span></div>
+            <div class="ticket"><div class="ticket-no">M03</div><div><b>Empanada de Jamón y Queso</b><small>Mesa · 2 unidades · ejemplo</small></div><span class="ticket-eta ready">Listo</span></div>
           </div>
         </div>
       </section>
 
       <section class="section" id="carta">
         <span class="eyebrow">Experiencia del cliente</span>
-        <h2>Una carta con fotos y precios publicados por Panetto.</h2>
+        <h2>Una selección de productos de la carta pública de Panetto.</h2>
         <div class="showcase-strip">
           <article class="showcase-card"><img src="${panettoProductImage(247)}" alt="Pizza Amalfi del mes" loading="lazy"><div><strong>Amalfi · pizza del mes</strong><span>$26.000 · pizza grande</span></div></article>
           <article class="showcase-card"><img src="${panettoProductImage(91)}" alt="Pizza Napoletana" loading="lazy"><div><strong>Pizza Napoletana</strong><span>$28.000 · pizza grande</span></div></article>
           <article class="showcase-card"><img src="${panettoProductImage(131)}" alt="Pancho Napolitano individual" loading="lazy"><div><strong>Pancho Napolitano</strong><span>$18.000 · individual</span></div></article>
           <article class="showcase-card"><img src="${panettoProductImage(10)}" alt="Pizza Margarita" loading="lazy"><div><strong>Margarita</strong><span>$20.000 · pizza grande</span></div></article>
         </div>
+        <p class="muted" style="margin:12px 0 0;font-size:13px">Fotos y precios de referencia tomados de la carta pública. No se actualizan automáticamente.</p>
       </section>
 
       <section class="section" id="funciones">
@@ -168,20 +169,20 @@ function marketing() {
         <div class="feature-grid">
           <article class="feature">
             <span class="feature-no">01 · Clientes y QR</span>
-            <h3>Carta con ingredientes y tiempos</h3>
-            <p>Buscador por ingrediente, filtro rápido de platos en ≤10 min, detalle con alérgenos y bloqueo automático si se agota un insumo.</p>
+            <h3>Exploración de la carta</h3>
+            <p>La demo permite buscar y filtrar productos. Ingredientes, alérgenos y disponibilidad real requieren datos validados por el restaurante.</p>
             <a class="feature-link" href="/preview/cliente" data-link>Probar vista cliente</a>
           </article>
           <article class="feature">
             <span class="feature-no">02 · Cocina</span>
-            <h3>Comandas claras por plato</h3>
-            <p>Cada comanda muestra ingredientes, alérgenos, tiempo estimado, demoras (+5 / −5 min) y asignación equilibrada entre ayudantes.</p>
+            <h3>Flujo de cocina simulado</h3>
+            <p>Los pedidos de prueba aparecen en la demo de cocina, donde se pueden recorrer estados y asignaciones con datos de ejemplo.</p>
             <a class="feature-link" href="/preview/cocina" data-link>Probar vista cocina</a>
           </article>
           <article class="feature">
             <span class="feature-no">03 · Stock y recetas</span>
-            <h3>Descuento automático por porción</h3>
-            <p>Cada pedido descuenta sus ingredientes al instante. Si falta uno, frena la venta. Si se cancela, devuelve las existencias.</p>
+            <h3>Panel de inventario de prueba</h3>
+            <p>Podés recorrer el panel de stock. Panetto todavía no tiene recetas ni existencias reales cargadas en esta app.</p>
             <a class="feature-link" href="/preview/admin?tab=stock" data-link>Ver control de stock</a>
           </article>
         </div>
@@ -189,8 +190,8 @@ function marketing() {
 
       <aside class="cta-band">
         <div>
-          <h2>Recorré la demo completa o conectá al equipo real.</h2>
-          <p>Hacé un pedido de prueba en Cliente y miralo descontar stock e ingresar en Cocina.</p>
+          <h2>Probá un pedido de principio a fin.</h2>
+          <p>Hacelo desde Cliente y seguí su recorrido en Cocina. Los cambios viven solo en esta demo.</p>
         </div>
         <div class="hero-actions" style="margin:0">
           <a class="button" href="/preview/cliente" data-link>Abrir demo interactiva</a>
@@ -200,7 +201,7 @@ function marketing() {
     </main>
     <footer class="shell footer">
       <a class="brand" href="/" data-link><span class="brand-mark">p</span>paneto</a>
-      <span>Pedidos por QR, delivery, cocina, salón, reparto y stock en un solo sistema</span>
+      <span>Demo de gestión para restaurantes · datos de ejemplo</span>
     </footer>`;
 }
 
@@ -734,7 +735,7 @@ function renderLoadedPublicMenu(slugValue, mode, token, tableOrders = [], target
   const onlyTestItem = items.length === 1 && /prueba/i.test(items[0].name || '');
 
   const menuSections = items.length === 0
-    ? '<div class="empty" role="status">El menú todavía no tiene productos publicados. Ejecutá <code>supabase/seed_paneto.sql</code> y luego <code>supabase/seed_panetto_catalog.sql</code>, o cargá platos desde el panel de Administración.</div>'
+    ? '<div class="empty" role="status">Este restaurante todavía no tiene productos publicados. Cargá productos desde Administración después de revisar que estás en la instancia correcta.</div>'
     : visibleCats.length
       ? visibleCats.map(category => `
           <section class="menu-section">
@@ -782,7 +783,7 @@ function renderLoadedPublicMenu(slugValue, mode, token, tableOrders = [], target
           </div>` : ''}
         </div>
       </section>
-      ${onlyTestItem ? `<div class="notice warn" style="margin:0 0 14px">La base conectada todavía tiene solo el producto de prueba. Ejecutá <code>supabase/seed_paneto.sql</code> y <code>supabase/seed_panetto_catalog.sql</code> para cargar la carta oficial de 83 productos, o abrí la <a href="/preview/cliente" data-link style="font-weight:700">carta en modo demo</a>.</div>` : ''}
+      ${onlyTestItem ? `<div class="notice warn" style="margin:0 0 14px">La base conectada todavía tiene solo el producto de prueba. Cargá el catálogo revisado para este restaurante desde Administración o abrí la <a href="/preview/cliente" data-link style="font-weight:700">carta de demostración</a>.</div>` : ''}
       ${mode === 'menu' ? '<div class="notice" style="margin:0 0 14px">Para pedir en mesa, abrí el QR de tu mesa o agregá su token como <code>?table=TOKEN</code> a esta URL.</div>' : ''}
       ${mode === 'delivery' && data.delivery ? `<div class="notice delivery-note">Envío ${cash(data.delivery.fee, restaurant.currency)} · mínimo ${cash(data.delivery.min, restaurant.currency)} · tiempo de viaje aprox. ${e(data.delivery.extra_minutes)} min</div>` : ''}
       ${mode === 'table' && state.latestOrder ? `<div class="notice success" role="status" style="margin:0 0 15px"><strong>Pedido #${e(state.latestOrder.id)} recibido.</strong> Ya se envió a cocina. El pago es en efectivo cuando pidas la cuenta.</div>` : ''}

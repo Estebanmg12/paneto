@@ -1,7 +1,16 @@
--- Carta pública actual de Panetto Pizzeria, tomada de su menú Fudo.
--- Ejecutar después de seed_paneto.sql para sustituir los 18 platos de muestra.
--- Las fotos solo se asignan a productos que publican una imagen en el menú.
--- Los tiempos son estimaciones de la demo; ingredientes, stock y recetas no se inventan.
+-- SOLO PARA UNA INSTANCIA AISLADA DE DESARROLLO.
+-- Copia de referencia de la carta pública de Panetto Pizzeria; no se sincroniza
+-- con Fudo y sus precios, disponibilidad y promociones pueden cambiar.
+-- Los tiempos son estimaciones de demo. No contiene recetas ni stock reales.
+-- No ejecutar en producción ni en una base real del restaurante.
+
+do $demo_guard$
+begin
+  if current_setting('app.allow_demo_seed', true) is distinct from 'true' then
+    raise exception 'Este seed es solo de demo. Habilítalo explícitamente en una base aislada de desarrollo.';
+  end if;
+end
+$demo_guard$;
 
 do $$
 declare

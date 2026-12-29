@@ -1,12 +1,17 @@
 -- =====================================================================
---  Seed comercial para Paneto · Carta completa, ingredientes, tiempos,
---  stock e insumos con recetas vinculadas.
---  Ejecutar una vez en Supabase > SQL Editor sobre el proyecto de Paneto.
---  Es seguro re-ejecutarlo: conserva el stock existente, omite productos ya
---  cargados y actualiza las recetas sin borrar productos ni historial.
---  Después ejecutar supabase/seed_panetto_catalog.sql para reemplazar los
---  productos de muestra por la carta pública de Panetto Pizzeria.
+-- SOLO PARA UNA INSTANCIA AISLADA DE DESARROLLO.
+-- Carga productos, ingredientes, stock y recetas ficticias de una panadería.
+-- No representa la operación de Panetto Pizzeria y no debe ejecutarse en
+-- producción ni en una base real del restaurante.
 -- =====================================================================
+
+do $demo_guard$
+begin
+  if current_setting('app.allow_demo_seed', true) is distinct from 'true' then
+    raise exception 'Este seed es solo de demo. Habilítalo explícitamente en una base aislada de desarrollo.';
+  end if;
+end
+$demo_guard$;
 
 do $$
 declare
@@ -23,7 +28,7 @@ begin
     description = coalesce(nullif(description, ''), 'Panadería de masa madre, focaccias, cocina de horno y café de especialidad. Pedí desde tu mesa con QR o por delivery directo.'),
     cover_url = coalesce(nullif(cover_url, ''), '/images/hero-bakery.jpg'),
     seo_title = coalesce(nullif(seo_title, ''), 'Paneto · Panadería de masa madre, cocina y delivery'),
-    seo_description = coalesce(nullif(seo_description, ''), 'Carta digital de Paneto con ingredientes, tiempos de preparación reales y stock actualizado al instante.'),
+    seo_description = coalesce(nullif(seo_description, ''), 'Datos de ejemplo para una instancia de desarrollo de Paneto.'),
     currency = 'ARS',
     delivery_enabled = true,
     delivery_fee = 1800,

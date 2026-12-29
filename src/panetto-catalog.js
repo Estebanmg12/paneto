@@ -1,6 +1,6 @@
-// Snapshot público de la carta de Panetto Pizzeria en Fudo.
-// Los valores y las fotos vienen del menú oficial; los tiempos son estimaciones
-// de la demo porque el menú de origen no los publica.
+// Copia de referencia de la carta pública de Panetto Pizzeria.
+// No se sincroniza con Fudo. Algunos productos no publican una foto y los
+// tiempos son estimaciones de la demo, no datos operativos del restaurante.
 export const panettoSourceUrl = 'https://menu.fu.do/panettopizzeria/qr-menu';
 
 const imageBase = 'https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/323032/common/products';
