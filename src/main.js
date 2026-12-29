@@ -70,6 +70,7 @@ const roleLabel = role => ({
 
 const route = () => window.location.pathname.replace(/\/$/, '') || '/';
 const slug = text => String(text || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
+const marketingShareImage = 'https://paneto.appstudiodev.workers.dev/images/paneto-social-preview.jpg';
 const rpc = async (name, args) => {
   if (!supabase) throw new Error('Esta función requiere una conexión real a Supabase.');
   const { data, error } = await supabase.rpc(name, args);
@@ -117,7 +118,7 @@ function markBusy(button, busy, label) {
 }
 
 function marketing() {
-  seo('Paneto · Sistema de gestión para restaurantes', 'Explora una demo de carta, pedidos, cocina y administración para restaurantes.');
+  seo('Paneto · Sistema de gestión para restaurantes', 'Explora una demo de carta, pedidos, cocina y administración para restaurantes.', marketingShareImage);
   app.innerHTML = `
     <header class="shell site-nav">
       <a class="brand" href="/" data-link><span class="brand-mark">p</span>paneto</a>
